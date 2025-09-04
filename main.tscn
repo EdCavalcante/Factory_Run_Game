@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://831i0uifo3no"]
+
+[ext_resource type="Script" uid="uid://snm1jgyhp7a0" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://hj3s1nxxjvpp" path="res://FabricaFundo/fabrica.png.png" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bkpg28p53a3kj" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dlyio200jry0h" path="res://linha_chegada.tscn" id="3_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://sicgdvgn1iio" path="res://Material freeway/Material freeway/sons/tema.wav" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bqumupf3ynwq3" path="res://hud.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_1bvp3")
+
+[node name="Fabrica" type="Sprite2D" parent="."]
+position = Vector2(4, 5)
+scale = Vector2(0.729405, 0.574194)
+texture = ExtResource("2_7mycd")
+centered = false
+
+[node name="Player" parent="." instance=ExtResource("2_h2yge")]
+position = Vector2(623, 322)
+
+[node name="LinhaChegada" parent="." instance=ExtResource("3_1bvp3")]
+position = Vector2(-43, 19)
+gravity_scale = 0.0
+
+[node name="TimerCarrosRapido" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="TimerCarrosLentos" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_lquwl")
+
+[node name="AudioPonto" type="AudioStreamPlayer2D" parent="."]
+
+[node name="AudioVitoria" type="AudioStreamPlayer2D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("6_7mycd")]
+
+[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[connection signal="timeout" from="TimerCarrosRapido" to="." method="_on_timer_carros_rapido_timeout"]
+[connection signal="timeout" from="TimerCarrosLentos" to="." method="_on_timer_carros_lentos_timeout"]
+[connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]

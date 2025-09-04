@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://5xl2gb05xt5n"]
+
+[ext_resource type="Texture2D" uid="uid://dye68u6kuj8rk" path="res://caixas/cardboard-box.png" id="1_aaob7"]
+[ext_resource type="Script" uid="uid://bnwb2ums5v5ia" path="res://caixas.gd" id="1_jk5ri"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oda28"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aaob7")
+}],
+"loop": true,
+"name": &"box",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aaob7")
+}],
+"loop": true,
+"name": &"caixa",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aaob7")
+}],
+"loop": true,
+"name": &"caixote",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4klt"]
+size = Vector2(15, 20)
+
+[node name="Caixas" type="RigidBody2D"]
+gravity_scale = 0.0
+script = ExtResource("1_jk5ri")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_oda28")
+animation = &"box"
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_s4klt")
+
+[node name="Notificador" type="VisibleOnScreenNotifier2D" parent="."]

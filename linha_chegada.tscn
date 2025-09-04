@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlyio200jry0h"]
+
+[ext_resource type="Texture2D" uid="uid://dn5es87cs2r2q" path="res://Material freeway/Material freeway/ganha.png" id="1_w40vb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63hbw"]
+size = Vector2(77, 81)
+
+[node name="LinhaChegada" type="RigidBody2D"]
+position = Vector2(-425, 32)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1136.38, 41)
+scale = Vector2(0.0634766, 4.66667)
+texture = ExtResource("1_w40vb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1137, 40)
+shape = SubResource("RectangleShape2D_63hbw")

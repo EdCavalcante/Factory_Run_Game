@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://ctyembufrejf"]
+
+[ext_resource type="Script" uid="uid://b0he5r2uyxrcf" path="res://player_2.gd" id="1_wh5uk"]
+[ext_resource type="Texture2D" uid="uid://djrwpsynj3dx1" path="res://robo/png/Run (1).png" id="2_7d0q2"]
+[ext_resource type="Texture2D" uid="uid://5nns0y22vxt2" path="res://robo/png/Run (2).png" id="3_8yx1g"]
+[ext_resource type="Texture2D" uid="uid://nmh8dnnh5qgb" path="res://robo/png/Run (3).png" id="4_pe21x"]
+[ext_resource type="Texture2D" uid="uid://bfpd5u1i4mg14" path="res://robo/png/Run (4).png" id="5_at6ig"]
+[ext_resource type="Texture2D" uid="uid://dlqgn88d22vw3" path="res://robo/png/Run (5).png" id="6_y7egp"]
+[ext_resource type="Texture2D" uid="uid://jn4pqr50xvo6" path="res://robo/png/Run (6).png" id="7_ayiqd"]
+[ext_resource type="Texture2D" uid="uid://cbkcgja3yau8t" path="res://robo/png/Run (7).png" id="8_vl7il"]
+[ext_resource type="Texture2D" uid="uid://c2uxq407gxe6d" path="res://robo/png/Run (8).png" id="9_6imt3"]
+[ext_resource type="AudioStream" uid="uid://druuhbndfxwmb" path="res://Material freeway/Material freeway/sons/colide.wav" id="11_up5o4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7d0q2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7d0q2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8yx1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pe21x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_at6ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_y7egp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ayiqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vl7il")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6imt3")
+}],
+"loop": true,
+"name": &"roboDir",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7d0q2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8yx1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pe21x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_at6ig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_y7egp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ayiqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vl7il")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6imt3")
+}],
+"loop": true,
+"name": &"roboEsq",
+"speed": 25.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yx1g"]
+size = Vector2(24, 77.25)
+
+[node name="Player2" type="Area2D"]
+position = Vector2(260, 125)
+script = ExtResource("1_wh5uk")
+speed = 350
+
+[node name="Animacao" type="AnimatedSprite2D" parent="."]
+position = Vector2(12, -8.99999)
+scale = Vector2(0.164404, 0.150719)
+sprite_frames = SubResource("SpriteFrames_7d0q2")
+animation = &"roboDir"
+frame_progress = 0.150513
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(9, -12.625)
+shape = SubResource("RectangleShape2D_8yx1g")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(3, -7)
+stream = ExtResource("11_up5o4")
+
+[connection signal="body_entered" from="." to="." method="_on_Player2_body_entered"]

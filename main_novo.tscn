@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjxrrntr4rm2b"]
+
+[ext_resource type="Script" uid="uid://b6yk3l3ujqhtg" path="res://main_novo.gd" id="1_ujxve"]
+[ext_resource type="Texture2D" uid="uid://c0dpf3ri2a8y0" path="res://FabricaFundo/Cópia de FACTORY RUN.png" id="2_oy0si"]
+[ext_resource type="PackedScene" uid="uid://ctyembufrejf" path="res://player_2.tscn" id="2_pb07v"]
+[ext_resource type="PackedScene" uid="uid://dnrcu6au1wvke" path="res://nova_linha_chegada.tscn" id="3_ujxve"]
+[ext_resource type="AudioStream" uid="uid://sicgdvgn1iio" path="res://Material freeway/Material freeway/sons/tema.wav" id="5_6g3qe"]
+[ext_resource type="PackedScene" uid="uid://bkpg28p53a3kj" path="res://player.tscn" id="6_3el8g"]
+[ext_resource type="PackedScene" uid="uid://bqumupf3ynwq3" path="res://hud.tscn" id="7_oy0si"]
+
+[node name="MainNovo" type="Node2D"]
+script = ExtResource("1_ujxve")
+
+[node name="Fabrica" type="Sprite2D" parent="."]
+position = Vector2(5, 2)
+scale = Vector2(0.727117, 0.668548)
+texture = ExtResource("2_oy0si")
+centered = false
+
+[node name="NovaLinhaChegada" parent="." instance=ExtResource("3_ujxve")]
+
+[node name="TimerCaixasEsquerda" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="TimerCaixasCima" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_6g3qe")
+
+[node name="AudioPonto" type="AudioStreamPlayer2D" parent="."]
+
+[node name="AudioVitoria" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("6_3el8g")]
+position = Vector2(685, 627)
+
+[node name="HUD" parent="." instance=ExtResource("7_oy0si")]
+
+[node name="TimerCaixasBaixo" type="Timer" parent="."]
+wait_time = 0.128
+autostart = true
+
+[node name="Player2" parent="." instance=ExtResource("2_pb07v")]
+position = Vector2(636, 654)
+
+[connection signal="timeout" from="TimerCaixasEsquerda" to="." method="_on_timer_caixas_esquerda_timeout"]
+[connection signal="timeout" from="TimerCaixasCima" to="." method="_on_timer_caixas_cima_timeout"]
+[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[connection signal="acabou_tempo" from="HUD" to="." method="_on_hud_acabou_tempo"]
+[connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]
+[connection signal="timeout" from="TimerCaixasBaixo" to="." method="_on_timer_caixas_baixo_timeout"]
+[connection signal="pontua" from="Player2" to="." method="_on_player_2_pontua"]

@@ -1,0 +1,100 @@
+[gd_scene load_steps=13 format=3 uid="uid://bkpg28p53a3kj"]
+
+[ext_resource type="Script" uid="uid://cjlieo4f1cdci" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://djrwpsynj3dx1" path="res://robo/png/Run (1).png" id="2_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://5nns0y22vxt2" path="res://robo/png/Run (2).png" id="3_nvl01"]
+[ext_resource type="Texture2D" uid="uid://nmh8dnnh5qgb" path="res://robo/png/Run (3).png" id="4_ivps1"]
+[ext_resource type="AudioStream" uid="uid://druuhbndfxwmb" path="res://Material freeway/Material freeway/sons/colide.wav" id="5_b26j0"]
+[ext_resource type="Texture2D" uid="uid://bfpd5u1i4mg14" path="res://robo/png/Run (4).png" id="5_urp6f"]
+[ext_resource type="Texture2D" uid="uid://dlqgn88d22vw3" path="res://robo/png/Run (5).png" id="6_bwjto"]
+[ext_resource type="Texture2D" uid="uid://jn4pqr50xvo6" path="res://robo/png/Run (6).png" id="7_606se"]
+[ext_resource type="Texture2D" uid="uid://cbkcgja3yau8t" path="res://robo/png/Run (7).png" id="8_u1c27"]
+[ext_resource type="Texture2D" uid="uid://c2uxq407gxe6d" path="res://robo/png/Run (8).png" id="9_op7ga"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1wwi7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_op7ga")
+}],
+"loop": true,
+"name": &"baixo",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_op7ga")
+}],
+"loop": true,
+"name": &"cima",
+"speed": 25.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q13i1"]
+size = Vector2(30, 64)
+
+[node name="Player" type="Area2D"]
+position = Vector2(250, 114)
+script = ExtResource("1_sweqy")
+speed = 350
+
+[node name="Animacao" type="AnimatedSprite2D" parent="."]
+position = Vector2(16.1485, 15.6)
+scale = Vector2(0.158206, 0.14964)
+sprite_frames = SubResource("SpriteFrames_1wwi7")
+animation = &"cima"
+frame_progress = 0.350578
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(14, 21)
+shape = SubResource("RectangleShape2D_q13i1")
+metadata/_edit_group_ = true
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(3, 4)
+stream = ExtResource("5_b26j0")
+metadata/_edit_group_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_Player_body_entered"]
